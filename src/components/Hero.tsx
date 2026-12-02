@@ -47,7 +47,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
             <p className="text-[#8892b0] text-lg md:text-xl leading-relaxed max-w-[54ch] mb-8">
               <TypedText
-                text="Computer Science undergraduate at Banasthali Vidyapith (9.1/10 CGPA) in Mohali, India. I engineer LLM-powered synthetic data pipelines at C-DAC Pune, real-time drone telemetry dashboards at IIT Ropar, and interactive software tools."
+                text="I'm a 4th-year Computer Science & Engineering student at Banasthali Vidyapith with a knack for building applications that solve real-world problems. Currently interning at C-DAC Pune—and when I close my laptop, you'll probably find me painting or lost in a good book."
                 immediate
                 delayMs={240}
                 maxDurationMs={780}

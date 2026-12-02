@@ -52,8 +52,8 @@ export const PROFILE = {
   resumePath: './assets/Ananya_Chaudhary_Resume.pdf',
   portraitPath: './assets/portrait.jpeg',
   bioParagraphs: [
-    'I am a Computer Science undergraduate at Banasthali Vidyapith (9.1/10 CGPA) focused on building practical software across applied Generative AI, real-time web telemetry, and backend engineering.',
-    'Most recently, I worked as a Project Intern at C-DAC Pune building GenBhasha, an LLM-powered synthetic data generation tool, and previously interned at IIT Ropar engineering a real-time Drone Control Ground Station.',
+    'I am a 4th-year B.Tech Computer Science & Engineering student at Banasthali Vidyapith (9.1/10 CGPA), focused on building practical applications across applied Generative AI, real-time web systems, and full-stack software.',
+    'Currently, I am interning at C-DAC Pune building GenBhasha, an LLM-powered synthetic data generation tool, after previously interning at IIT Ropar to engineer a real-time Drone Control Ground Station.',
   ],
 };
 
