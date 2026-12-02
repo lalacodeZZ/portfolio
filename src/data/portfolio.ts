@@ -49,8 +49,8 @@ export const PROFILE = {
   phone: '+91 9653333339',
   linkedin: 'https://www.linkedin.com/in/ananya-chaudhary-0abb95328',
   github: 'https://github.com/lalacodeZZ',
-  resumePath: './assets/aistudio/Ananya_Chaudhary_nov_cv_6ebf881b.pdf',
-  portraitPath: './assets/aistudio/WhatsApp_Image_2026-12-02_at_17.48.04_de1507d1.jpeg',
+  resumePath: './assets/Ananya_Chaudhary_Resume.pdf',
+  portraitPath: './assets/portrait.jpeg',
   bioParagraphs: [
     'I am a Computer Science undergraduate at Banasthali Vidyapith (9.1/10 CGPA) focused on building practical software across applied Generative AI, real-time web telemetry, and backend engineering.',
     'Most recently, I worked as a Project Intern at C-DAC Pune building GenBhasha, an LLM-powered synthetic data generation tool, and previously interned at IIT Ropar engineering a real-time Drone Control Ground Station.',
