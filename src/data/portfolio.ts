@@ -157,7 +157,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'genbhasha',
-    title: 'GenBhasha Pipeline',
+    title: 'GenBhasha',
     subtitle: 'Synthetic Data Generation Tool · C-DAC Pune',
     category: 'Internship System',
     summary:
