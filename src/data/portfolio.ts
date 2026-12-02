@@ -136,7 +136,7 @@ export const PROJECTS: ProjectItem[] = [
       'Features a structured C++ vs. Java comparison table and an interactive Quick Quiz to test conceptual understanding.',
     ],
     techStack: ['C++', 'Java', 'JavaScript', 'Object-Oriented Programming'],
-    githubUrl: 'https://github.com/lalacodeZZ',
+    githubUrl: 'https://github.com/lalacodeZZ/objOriented.git',
     demoMode: 'oop',
   },
   {
@@ -152,13 +152,13 @@ export const PROJECTS: ProjectItem[] = [
       'Implemented automated job alert workflows with configurable delivery frequencies (every 3 hours, daily, and weekly), delivering personalized job recommendations through email notifications.',
     ],
     techStack: ['Python', 'Node.js', 'SQLite', 'JavaScript', 'Tailwind CSS'],
-    githubUrl: 'https://github.com/lalacodeZZ',
+    githubUrl: 'https://github.com/lalacodeZZ/jobradar',
     demoMode: 'jobradar',
   },
   {
     id: 'genbhasha',
     title: 'GenBhasha Pipeline',
-    subtitle: 'LLM Synthetic Data Augmentation Tool · C-DAC Pune',
+    subtitle: 'Synthetic Data Generation Tool · C-DAC Pune',
     category: 'Internship System',
     summary:
       'Bulk linguistic augmentation and synthetic dataset pipeline transforming input text into grammatical, syntactic, and semantic-preserving variants with persistent SQLite storage.',
