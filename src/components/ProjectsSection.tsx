@@ -74,15 +74,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     <span>{project.category}</span>
                   </div>
 
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.title} GitHub profile`}
-                    className="p-2 -mr-2 text-[#a8b2d1] hover:text-[#64ffda] transition-colors"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} GitHub profile`}
+                      className="p-2 -mr-2 text-[#a8b2d1] hover:text-[#64ffda] transition-colors"
+                    >
+                      <Github className="w-5 h-5" />
+                    </a>
+                  )}
                 </div>
 
                 <h3 className="font-display text-2xl font-bold text-[#ccd6f6] group-hover:text-[#64ffda] transition-colors mb-1">

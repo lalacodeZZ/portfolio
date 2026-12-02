@@ -124,7 +124,7 @@ export function TypedText({
       </span>
 
       {/* Screen-reader full text */}
-      <span className="sr-only">{text}</span>
+      <span className="sr-only select-none">{text}</span>
 
       {/* Visible typed layer */}
       <span className="absolute inset-0" aria-hidden="true">

@@ -51,7 +51,7 @@ export function AboutSkills() {
             </p>
             <p>
               <TypedText
-                text="Beyond internships, I enjoy building hands-on developer tools—from recursive DSA visualizers to automated job recommendation engines."
+                text="Beyond internships, I enjoy building hands-on developer tools—from interactive OOP concept visualizers to automated job recommendation engines."
                 delayMs={240}
                 maxDurationMs={620}
                 cursorWhileTyping={false}

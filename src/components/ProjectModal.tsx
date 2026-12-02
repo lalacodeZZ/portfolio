@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Github, Play, RotateCcw, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Github, Search, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 
 interface ProjectModalProps {
@@ -7,354 +7,338 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-type AlgorithmType = 'bubble' | 'insertion' | 'selection' | 'merge' | 'binary' | 'linear';
+type OopConceptKey =
+  | 'class'
+  | 'object'
+  | 'encapsulation'
+  | 'abstraction'
+  | 'inheritance'
+  | 'polymorphism'
+  | 'binding'
+  | 'message';
 
-function generateRandomArray(len = 12): number[] {
-  return Array.from({ length: len }, () => Math.floor(Math.random() * 78) + 16);
+interface OopConcept {
+  id: OopConceptKey;
+  label: string;
+  tagline: string;
+  summary: string;
+  diagramLines: string[];
+  cpp: string;
+  java: string;
 }
 
-function DsaDemoPanel() {
-  const [algorithm, setAlgorithm] = useState<AlgorithmType>('merge');
-  const [array, setArray] = useState<number[]>(() => [52, 24, 71, 38, 86, 19, 63, 45, 29, 78]);
-  const [activeIndices, setActiveIndices] = useState<number[]>([]);
-  const [sortedIndices, setSortedIndices] = useState<number[]>([]);
-  const [foundIndex, setFoundIndex] = useState<number | null>(null);
-  const [searchTarget, setSearchTarget] = useState<number>(45);
-  const [speedMs, setSpeedMs] = useState<number>(220);
-  const [isRunning, setIsRunning] = useState(false);
-  const [statusText, setStatusText] = useState('Select an algorithm and press Run to step through comparisons.');
-  const [mergeSteps, setMergeSteps] = useState<string[]>([]);
-  const cancelRef = useRef(false);
+const OOP_CONCEPTS: OopConcept[] = [
+  {
+    id: 'class',
+    label: 'Class',
+    tagline: 'Blueprint & zero-memory template (Student)',
+    summary:
+      'A user-defined blueprint that declares attributes and methods without allocating object memory until instantiated.',
+    diagramLines: [
+      'Class: Student (0 bytes allocated)',
+      '├── Attributes: id, name, cgpa',
+      '└── Methods:    enroll(), getCgpa()',
+    ],
+    cpp: `class Student {\npublic:\n  int id;\n  string name;\n  double cgpa;\n};`,
+    java: `class Student {\n  int id;\n  String name;\n  double cgpa;\n}`,
+  },
+  {
+    id: 'object',
+    label: 'Object',
+    tagline: 'Real-world instance with identity, attributes & behaviour (Dog)',
+    summary:
+      'A runtime instance created from a class blueprint, holding its own state in memory and responding to method calls.',
+    diagramLines: [
+      'Object: dog1 (Instance of Dog)',
+      '├── Identity:   @0x7f9a',
+      '├── Attributes: breed="Beagle", age=3',
+      '└── Behaviour:  bark() -> "Woof!"',
+    ],
+    cpp: `Dog dog1("Beagle", 3);\ndog1.bark();`,
+    java: `Dog dog1 = new Dog("Beagle", 3);\ndog1.bark();`,
+  },
+  {
+    id: 'encapsulation',
+    label: 'Encapsulation',
+    tagline: 'Wrapping private data & public methods',
+    summary:
+      'Bundles state and behavior inside a single unit while restricting direct external mutation through controlled getters/setters.',
+    diagramLines: [
+      '[ External Caller ]',
+      '        │  setBalance(+500)',
+      '        ▼',
+      '[ Public Methods ] ──► validates & updates ──► [ private balance ]',
+    ],
+    cpp: `class Account {\nprivate:\n  double balance = 0;\npublic:\n  void deposit(double amt) { if (amt > 0) balance += amt; }\n};`,
+    java: `class Account {\n  private double balance = 0;\n  public void deposit(double amt) {\n    if (amt > 0) balance += amt;\n  }\n}`,
+  },
+  {
+    id: 'abstraction',
+    label: 'Data Abstraction',
+    tagline: 'Hiding internal implementation behind a simple interface',
+    summary:
+      'Exposes essential operations while shielding complex internal mechanics through abstract classes or interfaces.',
+    diagramLines: [
+      'Interface: PaymentGateway.pay(amount)',
+      '   ├── Hidden: token handshake & signature check',
+      '   └── Visible: true / false confirmation',
+    ],
+    cpp: `class Shape {\npublic:\n  virtual void draw() = 0; // Pure virtual\n};`,
+    java: `abstract class Shape {\n  abstract void draw();\n}`,
+  },
+  {
+    id: 'inheritance',
+    label: 'Inheritance',
+    tagline: 'Single, Multiple, Multilevel, Hierarchical & Hybrid diagrams',
+    summary:
+      'Enables new classes to reuse and extend properties of parent classes across 5 classic hierarchy topologies.',
+    diagramLines: [
+      'Single:       A ──► B',
+      'Multilevel:   A ──► B ──► C',
+      'Hierarchical: A ──► (B, C)',
+      'Multiple:     (A, B) ──► C   [C++ classes | Java interfaces]',
+      'Hybrid:       A ──► (B, C) ──► D',
+    ],
+    cpp: `class Car : public Vehicle {\n  // Inherits speed, fuelCapacity\n};`,
+    java: `class Car extends Vehicle {\n  // Inherits speed, fuelCapacity\n}`,
+  },
+  {
+    id: 'polymorphism',
+    label: 'Polymorphism',
+    tagline: 'Same function name, different forms',
+    summary:
+      'Allows one method signature to behave differently based on parameter types (compile-time) or runtime object type.',
+    diagramLines: [
+      'draw(shape)',
+      ' ├── draw(Circle)   ──► renders arc radius r',
+      ' ├── draw(Box)      ──► renders width × height',
+      ' └── draw(Triangle) ──► renders 3 vertices',
+    ],
+    cpp: `void draw(Circle c);\nvoid draw(Box b);\nvoid draw(Triangle t);`,
+    java: `void draw(Circle c) { ... }\nvoid draw(Box b) { ... }\nvoid draw(Triangle t) { ... }`,
+  },
+  {
+    id: 'binding',
+    label: 'Data Binding',
+    tagline: 'Early (compile-time) vs. Late (runtime) binding',
+    summary:
+      'Links a function call to its concrete body either statically at compile time or dynamically via vtable / JVM dispatch.',
+    diagramLines: [
+      'Early Binding (Static):  resolved by compiler  (overloading)',
+      'Late Binding (Dynamic):  resolved at runtime   (virtual / override)',
+    ],
+    cpp: `Base* ptr = new Derived();\nptr->show(); // Late binding if show() is virtual`,
+    java: `Base ref = new Derived();\nref.show(); // Late binding by default in Java`,
+  },
+  {
+    id: 'message',
+    label: 'Message Passing',
+    tagline: 'Object, Message, and Information flow',
+    summary:
+      'Objects communicate by sending structured messages containing the target receiver, method name, and payload arguments.',
+    diagramLines: [
+      'emp.find_salary(name)',
+      ' ├── Object:      emp',
+      ' ├── Message:     find_salary',
+      ' └── Information: name ──► returns computed salary',
+    ],
+    cpp: `double sal = emp.find_salary("Ananya");`,
+    java: `double sal = emp.findSalary("Ananya");`,
+  },
+];
 
-  useEffect(() => {
-    return () => {
-      cancelRef.current = true;
-    };
-  }, []);
+const CPP_VS_JAVA_ROWS = [
+  { topic: 'Multiple Inheritance', cpp: 'Supported directly via classes', java: 'Supported via interfaces only' },
+  { topic: 'Method Binding Default', cpp: 'Early binding (virtual for late)', java: 'Late binding by default (unless final/static)' },
+  { topic: 'Memory Management', cpp: 'Manual (new / delete) & destructors', java: 'Automatic Garbage Collection' },
+  { topic: 'Default Access Specifier', cpp: 'private inside class', java: 'package-private inside class' },
+];
 
-  const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
+const QUIZ_QUESTIONS = [
+  {
+    q: 'How much memory does a Class declaration (like Student) occupy before any Object is created?',
+    options: ['Zero memory template', '64 bytes on stack', 'Allocated per method'],
+    correct: 0,
+  },
+  {
+    q: 'In emp.find_salary(name), what represents the "Message" being sent?',
+    options: ['emp', 'find_salary', 'name'],
+    correct: 1,
+  },
+  {
+    q: 'Which binding resolves overridden virtual methods at runtime?',
+    options: ['Early (compile-time) binding', 'Late (dynamic) binding', 'Static header binding'],
+    correct: 1,
+  },
+];
 
-  const resetArray = (forSearch = algorithm === 'binary' || algorithm === 'linear') => {
-    cancelRef.current = true;
-    setIsRunning(false);
-    setActiveIndices([]);
-    setSortedIndices([]);
-    setFoundIndex(null);
-    setMergeSteps([]);
-    const next = generateRandomArray(10);
-    if (algorithm === 'binary' || forSearch) {
-      const sorted = [...next].sort((a, b) => a - b);
-      setArray(sorted);
-      setSearchTarget(sorted[Math.floor(Math.random() * sorted.length)]);
-    } else {
-      setArray(next);
-    }
-    setStatusText('Generated fresh array. Ready to run.');
-  };
+function ObjOrientedDemoPanel() {
+  const [subTab, setSubTab] = useState<'concepts' | 'compare' | 'quiz'>('concepts');
+  const [activeConcept, setActiveConcept] = useState<OopConceptKey>('class');
+  const [lang, setLang] = useState<'cpp' | 'java'>('cpp');
+  const [answers, setAnswers] = useState<Record<number, number>>({});
 
-  const runAlgorithm = async () => {
-    cancelRef.current = false;
-    setIsRunning(true);
-    setActiveIndices([]);
-    setSortedIndices([]);
-    setFoundIndex(null);
-    setMergeSteps([]);
-
-    const arr = [...array];
-
-    if (algorithm === 'bubble') {
-      const done: number[] = [];
-      for (let i = 0; i < arr.length; i++) {
-        for (let j = 0; j < arr.length - i - 1; j++) {
-          if (cancelRef.current) return;
-          setActiveIndices([j, j + 1]);
-          setStatusText(`Comparing index ${j} (${arr[j]}) and ${j + 1} (${arr[j + 1]})`);
-          await sleep(speedMs);
-          if (arr[j] > arr[j + 1]) {
-            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
-            setArray([...arr]);
-            setStatusText(`Swapped ${arr[j + 1]} and ${arr[j]}`);
-            await sleep(speedMs);
-          }
-        }
-        done.push(arr.length - i - 1);
-        setSortedIndices([...done]);
-      }
-      setStatusText('Bubble Sort complete.');
-    } else if (algorithm === 'selection') {
-      const done: number[] = [];
-      for (let i = 0; i < arr.length; i++) {
-        let minIdx = i;
-        for (let j = i + 1; j < arr.length; j++) {
-          if (cancelRef.current) return;
-          setActiveIndices([minIdx, j]);
-          setStatusText(`Scanning minimum: comparing ${arr[minIdx]} and ${arr[j]}`);
-          await sleep(speedMs);
-          if (arr[j] < arr[minIdx]) {
-            minIdx = j;
-          }
-        }
-        if (minIdx !== i) {
-          [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
-          setArray([...arr]);
-        }
-        done.push(i);
-        setSortedIndices([...done]);
-      }
-      setStatusText('Selection Sort complete.');
-    } else if (algorithm === 'insertion') {
-      const done = [0];
-      setSortedIndices([0]);
-      for (let i = 1; i < arr.length; i++) {
-        const key = arr[i];
-        let j = i - 1;
-        while (j >= 0 && arr[j] > key) {
-          if (cancelRef.current) return;
-          setActiveIndices([j, j + 1]);
-          setStatusText(`Shifting ${arr[j]} right to place ${key}`);
-          arr[j + 1] = arr[j];
-          setArray([...arr]);
-          await sleep(speedMs);
-          j--;
-        }
-        arr[j + 1] = key;
-        setArray([...arr]);
-        done.push(i);
-        setSortedIndices([...done]);
-      }
-      setStatusText('Insertion Sort complete.');
-    } else if (algorithm === 'merge') {
-      const treeLog: string[] = [];
-      const mergeSortRec = async (left: number, right: number, depth: number) => {
-        if (left >= right || cancelRef.current) return;
-        const mid = Math.floor((left + right) / 2);
-        const sliceStr = arr.slice(left, right + 1).join(', ');
-        treeLog.push(`${'  '.repeat(depth)}Split [${left}..${right}] -> [${sliceStr}]`);
-        setMergeSteps([...treeLog.slice(-6)]);
-        setActiveIndices([left, right]);
-        await sleep(speedMs);
-
-        await mergeSortRec(left, mid, depth + 1);
-        await mergeSortRec(mid + 1, right, depth + 1);
-
-        const leftPart = arr.slice(left, mid + 1);
-        const rightPart = arr.slice(mid + 1, right + 1);
-        let i = 0;
-        let j = 0;
-        let k = left;
-
-        while (i < leftPart.length && j < rightPart.length) {
-          if (cancelRef.current) return;
-          setActiveIndices([k]);
-          if (leftPart[i] <= rightPart[j]) {
-            arr[k++] = leftPart[i++];
-          } else {
-            arr[k++] = rightPart[j++];
-          }
-          setArray([...arr]);
-          setStatusText(`Merging subarray [${left}..${right}] at position ${k - 1}`);
-          await sleep(speedMs);
-        }
-        while (i < leftPart.length) {
-          arr[k++] = leftPart[i++];
-          setArray([...arr]);
-          await sleep(speedMs * 0.7);
-        }
-        while (j < rightPart.length) {
-          arr[k++] = rightPart[j++];
-          setArray([...arr]);
-          await sleep(speedMs * 0.7);
-        }
-        treeLog.push(`${'  '.repeat(depth)}Merged [${left}..${right}] -> [${arr.slice(left, right + 1).join(', ')}]`);
-        setMergeSteps([...treeLog.slice(-6)]);
-      };
-
-      await mergeSortRec(0, arr.length - 1, 0);
-      if (!cancelRef.current) {
-        setSortedIndices(arr.map((_, idx) => idx));
-        setStatusText('Merge Sort complete with recursive tree trace.');
-      }
-    } else if (algorithm === 'linear') {
-      let located: number | null = null;
-      for (let i = 0; i < arr.length; i++) {
-        if (cancelRef.current) return;
-        setActiveIndices([i]);
-        setStatusText(`Checking index ${i} (${arr[i]}) against target ${searchTarget}`);
-        await sleep(speedMs);
-        if (arr[i] === searchTarget) {
-          located = i;
-          break;
-        }
-      }
-      setFoundIndex(located);
-      setStatusText(
-        located !== null
-          ? `Linear Search found ${searchTarget} at index ${located}.`
-          : `Target ${searchTarget} not present in array.`
-      );
-    } else if (algorithm === 'binary') {
-      const sorted = [...arr].sort((a, b) => a - b);
-      setArray(sorted);
-      let low = 0;
-      let high = sorted.length - 1;
-      let located: number | null = null;
-      while (low <= high) {
-        if (cancelRef.current) return;
-        const mid = Math.floor((low + high) / 2);
-        setActiveIndices([low, mid, high]);
-        setStatusText(`Binary search window [${low}..${high}], midpoint index ${mid} (${sorted[mid]})`);
-        await sleep(speedMs * 1.4);
-        if (sorted[mid] === searchTarget) {
-          located = mid;
-          break;
-        } else if (sorted[mid] < searchTarget) {
-          low = mid + 1;
-        } else {
-          high = mid - 1;
-        }
-      }
-      setFoundIndex(located);
-      setStatusText(
-        located !== null
-          ? `Binary Search found ${searchTarget} at index ${located}.`
-          : `Target ${searchTarget} not present in sorted array.`
-      );
-    }
-
-    setActiveIndices([]);
-    setIsRunning(false);
-  };
+  const concept = OOP_CONCEPTS.find((c) => c.id === activeConcept) ?? OOP_CONCEPTS[0];
+  const quizScore = QUIZ_QUESTIONS.reduce(
+    (acc, item, idx) => (answers[idx] === item.correct ? acc + 1 : acc),
+    0
+  );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#0a192f] border border-[#233554]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0a192f] border border-[#233554]">
           {(
             [
-              { id: 'merge', label: 'Merge Sort' },
-              { id: 'bubble', label: 'Bubble Sort' },
-              { id: 'insertion', label: 'Insertion Sort' },
-              { id: 'selection', label: 'Selection Sort' },
-              { id: 'binary', label: 'Binary Search' },
-              { id: 'linear', label: 'Linear Search' },
+              { id: 'concepts', label: '8 OOP Concepts' },
+              { id: 'compare', label: 'C++ vs Java' },
+              { id: 'quiz', label: 'Quick Quiz' },
             ] as const
-          ).map((alg) => (
+          ).map((tab) => (
             <button
-              key={alg.id}
+              key={tab.id}
               type="button"
-              disabled={isRunning}
-              onClick={() => {
-                setAlgorithm(alg.id);
-                if (alg.id === 'binary') {
-                  const sorted = [...array].sort((a, b) => a - b);
-                  setArray(sorted);
-                  setSearchTarget(sorted[Math.floor(sorted.length / 2)]);
-                }
-                setSortedIndices([]);
-                setFoundIndex(null);
-              }}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 ${
-                algorithm === alg.id
+              onClick={() => setSubTab(tab.id)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                subTab === tab.id
                   ? 'bg-[#112240] text-[#64ffda]'
                   : 'text-[#8892b0] hover:text-[#ccd6f6]'
               }`}
             >
-              {alg.label}
+              {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          {(algorithm === 'binary' || algorithm === 'linear') && (
-            <label className="flex items-center gap-2 text-xs text-[#a8b2d1]">
-              Target
-              <input
-                type="number"
-                value={searchTarget}
-                disabled={isRunning}
-                onChange={(e) => setSearchTarget(Number(e.target.value))}
-                className="w-16 px-2 py-1 rounded bg-[#0a192f] border border-[#233554] text-[#ccd6f6] font-mono-code text-xs"
-              />
-            </label>
-          )}
-          <label className="flex items-center gap-2 text-xs text-[#a8b2d1]">
-            Delay
-            <input
-              type="range"
-              min={60}
-              max={420}
-              step={20}
-              value={speedMs}
-              onChange={(e) => setSpeedMs(Number(e.target.value))}
-              className="w-20 accent-[#64ffda] cursor-pointer"
-            />
-            <span className="font-mono-code text-[#64ffda] w-11">{speedMs}ms</span>
-          </label>
-        </div>
-      </div>
-
-      {/* Bar visualization canvas */}
-      <div className="rounded-lg bg-[#0a192f] border border-[#233554] p-5">
-        <div className="h-44 flex items-end justify-center gap-2">
-          {array.map((val, idx) => {
-            const isActive = activeIndices.includes(idx);
-            const isFound = foundIndex === idx;
-            const isSorted = sortedIndices.includes(idx);
-
-            let barColor = 'bg-[#233554] border-[#334b73]';
-            if (isFound || isSorted) {
-              barColor = 'bg-[#64ffda] border-[#64ffda]';
-            } else if (isActive) {
-              barColor = 'bg-[#a8b2d1] border-[#ccd6f6]';
-            }
-
-            return (
-              <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-                <span className="font-mono-code text-[11px] text-[#a8b2d1] tabular-nums">
-                  {val}
-                </span>
-                <div
-                  className={`w-full max-w-[38px] rounded-t border transition-all duration-150 ${barColor}`}
-                  style={{ height: `${Math.max(14, val)}%` }}
-                />
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-4 pt-3 border-t border-[#233554] flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono-code text-xs text-[#a8b2d1]">{statusText}</p>
-          <div className="flex items-center gap-2">
+        {subTab === 'concepts' && (
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0a192f] border border-[#233554]">
             <button
               type="button"
-              onClick={() => resetArray()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#233554] text-xs text-[#ccd6f6] hover:border-[#64ffda]/60 hover:text-[#64ffda] transition-colors cursor-pointer"
+              onClick={() => setLang('cpp')}
+              className={`px-2.5 py-1 text-xs font-mono-code rounded transition-colors cursor-pointer ${
+                lang === 'cpp' ? 'bg-[#112240] text-[#64ffda]' : 'text-[#8892b0]'
+              }`}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Randomize
+              C++
             </button>
             <button
               type="button"
-              disabled={isRunning}
-              onClick={runAlgorithm}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#64ffda] text-[#0a192f] text-xs font-semibold hover:bg-[#64ffda]/90 transition-colors disabled:opacity-60 cursor-pointer"
+              onClick={() => setLang('java')}
+              className={`px-2.5 py-1 text-xs font-mono-code rounded transition-colors cursor-pointer ${
+                lang === 'java' ? 'bg-[#112240] text-[#64ffda]' : 'text-[#8892b0]'
+              }`}
             >
-              <Play className="w-3.5 h-3.5" />
-              {isRunning ? 'Running...' : 'Run'}
+              Java
             </button>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Recursive tree breakdown trace for Merge Sort */}
-      {mergeSteps.length > 0 && (
-        <div className="rounded-lg bg-[#0a192f] border border-[#233554] p-4">
-          <p className="text-xs font-medium text-[#64ffda] mb-2">
-            Recursive Tree Breakdown
+      {subTab === 'concepts' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-1.5">
+            {OOP_CONCEPTS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveConcept(item.id)}
+                className={`px-2.5 py-1.5 rounded text-xs font-medium border transition-colors cursor-pointer ${
+                  item.id === activeConcept
+                    ? 'bg-[#0a192f] border-[#64ffda]/60 text-[#64ffda]'
+                    : 'bg-[#0a192f]/60 border-[#233554] text-[#8892b0] hover:text-[#ccd6f6]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-lg bg-[#0a192f] border border-[#233554] p-5 space-y-4">
+            <div>
+              <h4 className="font-display text-base font-semibold text-[#ccd6f6]">
+                {concept.label} <span className="text-[#64ffda] text-sm font-normal">· {concept.tagline}</span>
+              </h4>
+              <p className="text-sm text-[#a8b2d1] mt-1">{concept.summary}</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-md bg-[#112240]/70 border border-[#233554] p-3.5">
+                <p className="text-[11px] font-medium text-[#64ffda] mb-2">Visual Diagram</p>
+                <pre className="font-mono-code text-xs text-[#ccd6f6] overflow-x-auto leading-relaxed">
+                  {concept.diagramLines.join('\n')}
+                </pre>
+              </div>
+
+              <div className="rounded-md bg-[#112240]/70 border border-[#233554] p-3.5">
+                <p className="text-[11px] font-medium text-[#64ffda] mb-2">
+                  {lang === 'cpp' ? 'C++ Example' : 'Java Example'}
+                </p>
+                <pre className="font-mono-code text-xs text-[#a8b2d1] overflow-x-auto leading-relaxed">
+                  {lang === 'cpp' ? concept.cpp : concept.java}
+                </pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'compare' && (
+        <div className="overflow-x-auto rounded-lg bg-[#0a192f] border border-[#233554]">
+          <table className="w-full text-left border-collapse text-xs md:text-sm">
+            <thead>
+              <tr className="border-b border-[#233554] text-[#64ffda]">
+                <th className="p-3.5 font-medium">Concept</th>
+                <th className="p-3.5 font-medium">C++</th>
+                <th className="p-3.5 font-medium">Java</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#233554] text-[#a8b2d1]">
+              {CPP_VS_JAVA_ROWS.map((row) => (
+                <tr key={row.topic}>
+                  <td className="p-3.5 font-medium text-[#ccd6f6]">{row.topic}</td>
+                  <td className="p-3.5">{row.cpp}</td>
+                  <td className="p-3.5">{row.java}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {subTab === 'quiz' && (
+        <div className="space-y-3">
+          {QUIZ_QUESTIONS.map((item, qIdx) => (
+            <div key={qIdx} className="rounded-lg bg-[#0a192f] border border-[#233554] p-4 space-y-2.5">
+              <p className="text-sm font-medium text-[#ccd6f6]">
+                {qIdx + 1}. {item.q}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {item.options.map((opt, optIdx) => {
+                  const chosen = answers[qIdx] === optIdx;
+                  const isRight = optIdx === item.correct;
+                  let cls = 'border-[#233554] text-[#a8b2d1] hover:border-[#64ffda]/50';
+                  if (chosen) {
+                    cls = isRight
+                      ? 'border-[#64ffda] bg-[#64ffda]/15 text-[#64ffda]'
+                      : 'border-rose-400/70 bg-rose-500/10 text-rose-300';
+                  }
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setAnswers((prev) => ({ ...prev, [qIdx]: optIdx }))}
+                      className={`px-3 py-1.5 rounded border text-xs transition-colors cursor-pointer ${cls}`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          <p className="font-mono-code text-xs text-[#64ffda] tabular-nums">
+            Quiz score: {quizScore} / {QUIZ_QUESTIONS.length}
           </p>
-          <pre className="font-mono-code text-xs text-[#a8b2d1] overflow-x-auto leading-relaxed">
-            {mergeSteps.join('\n')}
-          </pre>
         </div>
       )}
     </div>
@@ -563,7 +547,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="py-6 space-y-6">
-          {project.demoMode === 'dsa' && <DsaDemoPanel />}
+          {project.demoMode === 'oop' && <ObjOrientedDemoPanel />}
           {project.demoMode === 'jobradar' && <JobRadarDemoPanel />}
           {project.demoMode === 'architecture' && project.architectureSteps && (
             <div className="space-y-3">
@@ -600,15 +584,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="font-mono-code text-xs text-[#a8b2d1]">
             {project.techStack.join(' · ')}
           </div>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#64ffda]/60 text-xs font-medium text-[#64ffda] hover:bg-[#64ffda]/10 transition-colors"
-          >
-            <Github className="w-4 h-4" />
-            View GitHub Profile
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#64ffda]/60 text-xs font-medium text-[#64ffda] hover:bg-[#64ffda]/10 transition-colors"
+            >
+              <Github className="w-4 h-4" />
+              View GitHub Profile
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -11,15 +11,15 @@ export interface ExperienceItem {
 }
 
 export interface ProjectItem {
-  id: 'dsa-visualizer' | 'job-radar' | 'genbhasha' | 'drone-gcs';
+  id: 'obj-oriented' | 'job-radar' | 'genbhasha' | 'drone-gcs';
   title: string;
   subtitle: string;
   category: 'Personal Project' | 'Internship System';
   summary: string;
   highlights: string[];
   techStack: string[];
-  githubUrl: string;
-  demoMode: 'dsa' | 'jobradar' | 'architecture';
+  githubUrl?: string;
+  demoMode: 'oop' | 'jobradar' | 'architecture';
   architectureSteps?: {
     stage: string;
     detail: string;
@@ -124,20 +124,20 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'dsa-visualizer',
-    title: 'DSA Visualizer',
-    subtitle: 'Searching and Sorting Algorithms Visualizer',
+    id: 'obj-oriented',
+    title: 'objOriented',
+    subtitle: 'Object-Oriented Programming Visualizer (C++ & Java)',
     category: 'Personal Project',
     summary:
-      'An interactive visualization platform for sorting and searching algorithms featuring real-time comparison highlights, adjustable animation speed, and a recursive Merge Sort tree breakdown.',
+      'An interactive, beginner-friendly visualizer for Object-Oriented Programming concepts in C++ and Java, featuring visual diagrams, C++ vs. Java comparisons, quick revision notes, and an interactive quiz.',
     highlights: [
-      'Built an interactive platform to visualize sorting (Bubble, Insertion, Selection, Merge Sort) and searching (Linear, Binary) algorithms through real-time animations.',
-      'Implemented a step-by-step Merge Sort visualizer with a recursive tree breakdown view, enabling intuitive understanding of algorithm execution.',
-      'Added controls for animation speed and random array generation, with visual highlights for element comparisons and swaps.',
+      'Covers 8 core OOP concepts: Class (zero-memory Student blueprint), Object (Dog instance), Encapsulation, Data Abstraction, Inheritance (Single, Multiple, Multilevel, Hierarchical, Hybrid), Polymorphism, Early vs. Late Data Binding, and Message Passing.',
+      'Includes side-by-side C++ and Java syntax comparisons, visual memory & dispatch diagrams (draw(Circle/Box/Triangle), emp.find_salary(name)), and a Quick Revision view.',
+      'Features a structured C++ vs. Java comparison table and an interactive Quick Quiz to test conceptual understanding.',
     ],
-    techStack: ['JavaScript', 'HTML/CSS', 'Data Structures & Algorithms'],
+    techStack: ['C++', 'Java', 'JavaScript', 'Object-Oriented Programming'],
     githubUrl: 'https://github.com/lalacodeZZ',
-    demoMode: 'dsa',
+    demoMode: 'oop',
   },
   {
     id: 'job-radar',
@@ -168,7 +168,6 @@ export const PROJECTS: ProjectItem[] = [
       'Interactive parameter configuration and dataset inspection backed by Python, Pandas, and SQLite.',
     ],
     techStack: ['Python', 'Streamlit', 'NLP', 'Pandas', 'Generative AI', 'SQLite'],
-    githubUrl: 'https://github.com/lalacodeZZ',
     demoMode: 'architecture',
     architectureSteps: [
       {
@@ -198,7 +197,6 @@ export const PROJECTS: ProjectItem[] = [
       'Coordinates low-latency bidirectional API communication across distributed ground and aerial components.',
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'REST API'],
-    githubUrl: 'https://github.com/lalacodeZZ',
     demoMode: 'architecture',
     architectureSteps: [
       {

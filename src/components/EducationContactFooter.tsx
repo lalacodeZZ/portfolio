@@ -91,7 +91,7 @@ export function EducationContactFooter({ onOpenResume }: EducationContactFooterP
               </h2>
               <p className="text-[#8892b0] text-lg leading-relaxed max-w-xl mb-7">
                 <TypedText
-                  text="I am actively looking for software engineering internships, applied AI/NLP collaborations, and full-stack roles. Whether you have an opportunity or want to talk systems and algorithms, feel free to say hi."
+                  text="I am actively looking for software engineering internships and full-time roles. Whether you have an opportunity or want to talk programming and algorithms, feel free to say hi."
                   delayMs={140}
                   maxDurationMs={680}
                   cursorWhileTyping={false}
