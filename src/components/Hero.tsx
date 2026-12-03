@@ -105,22 +105,18 @@ export function Hero({ onOpenResume }: HeroProps) {
         </div>
 
         {/* Full-width factual highlight strip below the hero split */}
-        <div className="mt-14 pt-8 border-t border-[#233554]/80 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-14 pt-8 border-t border-[#233554]/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div>
-            <p className="font-mono-code text-lg font-medium text-[#ccd6f6] tabular-nums">9.1 / 10</p>
-            <p className="text-sm text-[#8892b0] mt-0.5">B.Tech CS CGPA · Banasthali Vidyapith</p>
+            <p className="font-display text-xl font-bold text-[#ccd6f6]">Banasthali Vidyapith</p>
+            <p className="text-sm text-[#8892b0] mt-0.5 tabular-nums">B.Tech CS · 9.1 / 10 CGPA</p>
           </div>
           <div>
             <p className="font-display text-xl font-bold text-[#ccd6f6]">C-DAC Pune</p>
-            <p className="text-sm text-[#8892b0] mt-0.5">GenBhasha · LLM Synthetic Data Intern</p>
+            <p className="text-sm text-[#8892b0] mt-0.5">GenBhasha · Gen AI Dataset Generator</p>
           </div>
           <div>
             <p className="font-display text-xl font-bold text-[#ccd6f6]">IIT Ropar</p>
-            <p className="text-sm text-[#8892b0] mt-0.5">Drone Ground Station · Summer Intern</p>
-          </div>
-          <div>
-            <p className="font-mono-code text-lg font-medium text-[#ccd6f6] tabular-nums">200+</p>
-            <p className="text-sm text-[#8892b0] mt-0.5">Live Job Listings Engine · JobRadar</p>
+            <p className="text-sm text-[#8892b0] mt-0.5">Drone Control Station Project</p>
           </div>
         </div>
       </div>

@@ -50,7 +50,7 @@ export const PROFILE = {
   portraitPath: './assets/portrait.jpeg',
   bioParagraphs: [
     'I am a 4th-year B.Tech Computer Science & Engineering student at Banasthali Vidyapith (9.1/10 CGPA), focused on building practical applications across applied Generative AI, real-time web systems, and full-stack software.',
-    'Currently, I am interning at C-DAC Pune building GenBhasha, an LLM-powered synthetic data generation tool, after previously interning at IIT Ropar to engineer a real-time Drone Control Ground Station.',
+    'Currently, I am interning at C-DAC Pune building GenBhasha, a Gen AI dataset generator and synthetic data tool, after previously interning at IIT Ropar to engineer a real-time Drone Control Ground Station.',
   ],
 };
 
@@ -97,7 +97,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     projectTitle: 'GenBhasha — AI Powered Synthetic Data Generation Tool',
     period: 'July 2026 – Present',
     highlights: [
-      'Engineered an LLM-powered synthetic data generation pipeline that transforms input sentences into multiple linguistically diverse variants using grammatical restructuring, semantic-preserving paraphrasing, and syntactic transformations.',
+      'Engineered a Gen AI dataset generator and synthetic data pipeline that transforms input sentences into multiple linguistically diverse variants using grammatical restructuring, semantic-preserving paraphrasing, and syntactic transformations.',
       'Implemented bulk dataset generation and document ingestion capabilities, enabling automated processing of large-scale text inputs for NLP data augmentation and downstream model training.',
       'Built an interactive Streamlit-based application with Python and Pandas for managing text inputs, configuring generation parameters, and processing generated datasets, with SQLite integration for data persistence.',
     ],
@@ -140,25 +140,33 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'job-radar',
     title: 'JobRadar',
-    subtitle: 'Intelligent Job Recommendation & Alert Platform',
+    subtitle: 'CLI-Inspired Job Recommendation & Alert Platform',
     group: 'personal',
     categoryLabel: 'Personal Project',
     summary:
-      'A job discovery and rule-based recommendation platform aggregating 200+ live listings with multi-parameter filtering, duplicate detection, 0–100 relevance scoring, and scheduled email alerts.',
+      'A minimalist, CLI-inspired job recommendation and email alert platform for India-based tech companies and startups, delivering curated internship and new-grad openings with direct application links on a daily or weekly schedule.',
     highlights: [
-      'Developed a job discovery platform aggregating 200+ live job listings from leading companies, implementing centralized search, multi-parameter filtering, newest-first sorting, and duplicate job detection.',
-      'Engineered a rule-based job recommendation engine that evaluates job listings against user-selected domains, roles, and location preferences, generating relevance scores (0–100) to identify suitable opportunities.',
-      'Implemented automated job alert workflows with configurable delivery frequencies (every 3 hours, daily, and weekly), delivering personalized job recommendations through email notifications.',
+      'Features an interactive 4-step macOS terminal (zsh) signup flow with live IST timestamps and clickable role directories (India-Internships-2026, India-Tech-Positions) for internship and new-grad roles.',
+      'Powered by serverless REST APIs (/api/v1/jobs, /api/v1/alerts) and SMTP email digests alongside a companion Spring Boot backend with JPA persistence, skill/location scoring, and IST-scheduled cron jobs.',
+      'Curates direct company application links across Indian product companies and startups including Razorpay, Zepto, Zerodha, CRED, Postman, Groww, Swiggy, PhonePe, and Atlassian India.',
     ],
-    techStack: ['Python', 'Node.js', 'SQLite', 'JavaScript', 'Tailwind CSS'],
-    // Replace with your JobRadar GitHub repo and Vercel live URL:
-    githubUrl: 'https://github.com/lalacodeZZ',
-    liveUrl: 'https://job-radar.vercel.app',
+    techStack: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'Java',
+      'Spring Boot',
+      'Nodemailer',
+    ],
+    githubUrl: 'https://github.com/lalacodeZZ/jobradar',
+    liveUrl: 'https://jobradar-henna.vercel.app/',
   },
   {
     id: 'genbhasha',
-    title: 'GenBhasha Pipeline',
-    subtitle: 'LLM Synthetic Data Augmentation Tool · C-DAC Pune',
+    title: 'GenBhasha',
+    subtitle: 'Gen AI Dataset Generator · C-DAC Pune',
     group: 'internship',
     categoryLabel: 'AI-ML Project Intern',
     summary:
