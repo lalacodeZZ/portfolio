@@ -5,13 +5,11 @@ import { EducationContactFooter } from './components/EducationContactFooter';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
-import { PROFILE, ProjectItem } from './data/portfolio';
+import { PROFILE } from './data/portfolio';
 
 export default function App() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
@@ -62,14 +60,10 @@ export default function App() {
         <Hero onOpenResume={() => setResumeOpen(true)} />
         <AboutSkills />
         <ExperienceSection />
-        <ProjectsSection onSelectProject={setSelectedProject} />
+        <ProjectsSection />
         <EducationContactFooter onOpenResume={() => setResumeOpen(true)} />
       </main>
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
       <ResumeModal
         open={resumeOpen}
         onClose={() => setResumeOpen(false)}

@@ -1,21 +1,17 @@
 import { useState } from 'react';
-import { ArrowUpRight, Folder, Github, Play } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../data/portfolio';
+import { ExternalLink, Folder, Github } from 'lucide-react';
+import { PROJECTS } from '../data/portfolio';
 import { TypedText } from './TypedOnScroll';
 
-interface ProjectsSectionProps {
-  onSelectProject: (project: ProjectItem) => void;
-}
+type ProjectFilter = 'all' | 'personal' | 'internship';
 
-type ProjectFilter = 'all' | 'Personal Project' | 'Internship System';
-
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection() {
   const [filter, setFilter] = useState<ProjectFilter>('all');
 
   const visibleProjects =
     filter === 'all'
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === filter);
+      : PROJECTS.filter((project) => project.group === filter);
 
   return (
     <section id="projects" className="py-16 md:py-24 border-t border-[#233554]/50">
@@ -36,8 +32,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             {(
               [
                 { id: 'all', label: 'All Builds' },
-                { id: 'Personal Project', label: 'Personal Projects' },
-                { id: 'Internship System', label: 'Internship Systems' },
+                { id: 'personal', label: 'Personal Projects' },
+                { id: 'internship', label: 'R&D Internships' },
               ] as const
             ).map((tab) => {
               const isActive = filter === tab.id;
@@ -69,9 +65,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-5">
-                  <div className="flex items-center gap-3 text-sm text-[#a8b2d1]">
+                  <div className="flex flex-wrap items-center gap-2 text-sm text-[#a8b2d1]">
                     <Folder className="w-6 h-6 text-[#64ffda] shrink-0" />
-                    <span>{project.category}</span>
+                    <span>{project.categoryLabel}</span>
                   </div>
 
                   {project.githubUrl && (
@@ -79,7 +75,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} GitHub profile`}
+                      aria-label={`${project.title} GitHub repository`}
                       className="p-2 -mr-2 text-[#a8b2d1] hover:text-[#64ffda] transition-colors"
                     >
                       <Github className="w-5 h-5" />
@@ -136,23 +132,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   ))}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[#64ffda]/60 text-sm font-medium text-[#64ffda] hover:bg-[#64ffda]/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {project.demoMode === 'architecture' ? (
-                    <>
-                      Architecture
-                      <ArrowUpRight className="w-4 h-4" />
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5" />
-                      Interactive demo
-                    </>
-                  )}
-                </button>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border border-[#64ffda]/60 text-sm font-medium text-[#64ffda] hover:bg-[#64ffda]/10 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    Live Demo
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </article>
           ))}

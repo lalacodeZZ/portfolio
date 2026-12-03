@@ -14,16 +14,13 @@ export interface ProjectItem {
   id: 'obj-oriented' | 'job-radar' | 'genbhasha' | 'drone-gcs';
   title: string;
   subtitle: string;
-  category: 'Personal Project' | 'Internship System';
+  group: 'personal' | 'internship';
+  categoryLabel: string;
   summary: string;
   highlights: string[];
   techStack: string[];
   githubUrl?: string;
-  demoMode: 'oop' | 'jobradar' | 'architecture';
-  architectureSteps?: {
-    stage: string;
-    detail: string;
-  }[];
+  liveUrl?: string;
 }
 
 export interface SkillGroup {
@@ -96,7 +93,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'cdac-pune',
     organization: 'C-DAC Pune',
     shortLabel: 'C-DAC Pune',
-    role: 'Project Internship',
+    role: 'AI-ML Project Intern',
     projectTitle: 'GenBhasha — AI Powered Synthetic Data Generation Tool',
     period: 'July 2026 – Present',
     highlights: [
@@ -110,7 +107,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'iit-ropar',
     organization: 'IIT Ropar',
     shortLabel: 'IIT Ropar',
-    role: 'Summer Internship',
+    role: 'R&D Summer Intern',
     projectTitle: 'Drone Control Ground Station Project',
     period: 'May 2025 – July 2025',
     highlights: [
@@ -127,7 +124,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'obj-oriented',
     title: 'objOriented',
     subtitle: 'Object-Oriented Programming Visualizer (C++ & Java)',
-    category: 'Personal Project',
+    group: 'personal',
+    categoryLabel: 'Personal Project',
     summary:
       'An interactive, beginner-friendly visualizer for Object-Oriented Programming concepts in C++ and Java, featuring visual diagrams, C++ vs. Java comparisons, quick revision notes, and an interactive quiz.',
     highlights: [
@@ -136,14 +134,15 @@ export const PROJECTS: ProjectItem[] = [
       'Features a structured C++ vs. Java comparison table and an interactive Quick Quiz to test conceptual understanding.',
     ],
     techStack: ['C++', 'Java', 'JavaScript', 'Object-Oriented Programming'],
-    githubUrl: 'https://github.com/lalacodeZZ/objOriented.git',
-    demoMode: 'oop',
+    githubUrl: 'https://github.com/lalacodeZZ/objOriented',
+    liveUrl: 'https://obj-oriented.vercel.app/',
   },
   {
     id: 'job-radar',
     title: 'JobRadar',
     subtitle: 'Intelligent Job Recommendation & Alert Platform',
-    category: 'Personal Project',
+    group: 'personal',
+    categoryLabel: 'Personal Project',
     summary:
       'A job discovery and rule-based recommendation platform aggregating 200+ live listings with multi-parameter filtering, duplicate detection, 0–100 relevance scoring, and scheduled email alerts.',
     highlights: [
@@ -152,14 +151,16 @@ export const PROJECTS: ProjectItem[] = [
       'Implemented automated job alert workflows with configurable delivery frequencies (every 3 hours, daily, and weekly), delivering personalized job recommendations through email notifications.',
     ],
     techStack: ['Python', 'Node.js', 'SQLite', 'JavaScript', 'Tailwind CSS'],
-    githubUrl: 'https://github.com/lalacodeZZ/jobradar',
-    demoMode: 'jobradar',
+    // Replace with your JobRadar GitHub repo and Vercel live URL:
+    githubUrl: 'https://github.com/lalacodeZZ',
+    liveUrl: 'https://job-radar.vercel.app',
   },
   {
     id: 'genbhasha',
-    title: 'GenBhasha',
-    subtitle: 'Synthetic Data Generation Tool · C-DAC Pune',
-    category: 'Internship System',
+    title: 'GenBhasha Pipeline',
+    subtitle: 'LLM Synthetic Data Augmentation Tool · C-DAC Pune',
+    group: 'internship',
+    categoryLabel: 'AI-ML Project Intern',
     summary:
       'Bulk linguistic augmentation and synthetic dataset pipeline transforming input text into grammatical, syntactic, and semantic-preserving variants with persistent SQLite storage.',
     highlights: [
@@ -168,27 +169,13 @@ export const PROJECTS: ProjectItem[] = [
       'Interactive parameter configuration and dataset inspection backed by Python, Pandas, and SQLite.',
     ],
     techStack: ['Python', 'Streamlit', 'NLP', 'Pandas', 'Generative AI', 'SQLite'],
-    demoMode: 'architecture',
-    architectureSteps: [
-      {
-        stage: '01. Document Ingestion',
-        detail: 'Parse raw sentences and bulk text corpora into structured Pandas dataframes for validation.',
-      },
-      {
-        stage: '02. Linguistic Transformation',
-        detail: 'Apply LLM-driven grammatical restructuring, syntactic shifts, and semantic-preserving paraphrasing.',
-      },
-      {
-        stage: '03. Parameterized Export & Persistence',
-        detail: 'Review variants in Streamlit, filter quality parameters, and persist curated datasets in SQLite.',
-      },
-    ],
   },
   {
     id: 'drone-gcs',
     title: 'Drone Control Ground Station',
     subtitle: 'Autonomous Telemetry & Control Interface · IIT Ropar',
-    category: 'Internship System',
+    group: 'internship',
+    categoryLabel: 'R&D Summer Intern',
     summary:
       'Web-based Ground Control Station unifying autonomous drone telemetry, charging pad state, and mission control over low-latency REST API data flows.',
     highlights: [
@@ -197,21 +184,6 @@ export const PROJECTS: ProjectItem[] = [
       'Coordinates low-latency bidirectional API communication across distributed ground and aerial components.',
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'REST API'],
-    demoMode: 'architecture',
-    architectureSteps: [
-      {
-        stage: '01. Distributed Telemetry Stream',
-        detail: 'Poll and synchronize drone GPS coordinates, flight state, and charging pad readiness via REST APIs.',
-      },
-      {
-        stage: '02. Mission Visualization Layer',
-        detail: 'Render live operational metrics, status indicators, and mission progress in a responsive web dashboard.',
-      },
-      {
-        stage: '03. Autonomous Dispatch Control',
-        detail: 'Issue low-latency launch, return-to-pad, and mission state commands back to hardware endpoints.',
-      },
-    ],
   },
 ];
 
